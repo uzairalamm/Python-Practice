@@ -16,6 +16,7 @@ print(len(new_set))
 
 
 
+
 # Practice 2: Ask the user to type a sentence. 
 # Use a set to print how many different letters it has, ignoring spaces and capital letters.
 sentence = input("Enter a sentence: ")

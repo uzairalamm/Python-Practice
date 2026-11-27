@@ -1,17 +1,17 @@
-# fruits = ["apple", "banana"]
-# print(fruits)
+fruits = ["apple", "banana"]
+print(fruits)
 
-# #insertion
-# fruits.append("Kiwi")
-# print(fruits)
+#insertion
+fruits.append("Kiwi")
+print(fruits)
 
-# fruits.insert(4, "mango")
-# print(fruits)
+fruits.insert(3, "mango")
+print(fruits)
 # fruits.insert(5, "pista")
 # print(fruits[1:5]) #count first 1:5, but not 5, so it will be 1,2,3,4 index only
 
-# fruits.extend(["grapes", "orange", "Kiwi"]) # this will add multiple elements to the list at once at end
-# print(fruits)
+fruits.extend(["grapes", "orange", "Kiwi"]) # this will add multiple elements to the list at once at end
+print(fruits)
 
 
 

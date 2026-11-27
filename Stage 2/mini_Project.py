@@ -17,15 +17,15 @@
 # showClassSummary(students)
 
 def askName():
-    return input("Enter your Name: ").strip().title
+    return input("Enter your Name: ").strip().title()
 
 def askMarks(): 
     while True:
-        marks = input("Enter your Marks: ")
+        text = input("Enter your Marks: ")
         # isdigit() is False for letters, minus signs, decimals and empty text
 
-        if marks.isdigit():
-            marks = marks(int)
+        if text.isdigit():
+            marks = int(text)
             if marks <=100:
                 return marks
 
@@ -35,7 +35,7 @@ def askMarks():
 def addStudent(students, name):
     if name == "":
         print("Name cannot be empty.")
-    if name in students:
+    elif name in students:
         print(f"{name} already exists.")
     else:
         students[name] = []
@@ -83,7 +83,48 @@ def showAllStudents(students):
         avgMarks = calculateAverage(marks)
         grade = getGrade(avgMarks)
         highest,lowest = getHighestLowest(marks)
-        print(f"{name:<12}{len(marks):>6}{grade:>8}{highest:>8}{lowest:>8}{avgMarks:>10.2f}")
+        print(f"{name:<12}{len(marks):>6}{grade:>8}{avgMarks:>10.2f}")
+
+
+def showClassSummary(students):
+    totalOfAverages = 0
+    countedStudents = 0
+    topName = ""
+    topAverage = 0
+    lowName = ""
+    lowAverage = 0
+
+    for name in students:
+        marks = students[name]
+
+        # Skip students who have no marks
+        if len(marks) == 0:
+            continue
+
+        average = calculateAverage(marks)
+        totalOfAverages += average
+        countedStudents += 1
+
+        # The first student starts as both the top and the lowest
+        if countedStudents == 1 or average > topAverage:
+            topName = name
+            topAverage = average
+        if countedStudents == 1 or average < lowAverage:
+            lowName = name
+            lowAverage = average
+
+    if countedStudents == 0:
+        print("No marks have been added yet.")
+        return
+
+    classAverage = totalOfAverages / countedStudents
+
+    print(f"\nTotal students: {len(students)}")
+    print(f"Students with marks: {countedStudents}")
+    print(f"Class average: {classAverage:.2f}")
+    print(f"Top student: {topName} ({topAverage:.2f})")
+    print(f"Lowest student: {lowName} ({lowAverage:.2f})")
+ 
     
 Students = {
     "Ali": [20, 40, 22, 40]
@@ -107,9 +148,12 @@ while True:
     elif choice == "2":
         name = askName()
         if name in Students:
-            mark = askMarks()
-            addMark(Students, name, mark)
-            print(f"Mark {mark} added to {name}.")
+            no_of_subjuct = int(input("how many Marks you want to enter: "))
+            for i in range(0,no_of_subjuct):
+                print(f"{i+1}. ")
+                mark = askMarks()
+                addMark(Students, name, mark)
+                print(f"Mark {mark} added to {name}.")
         else:
             print("Student not found.")
 
